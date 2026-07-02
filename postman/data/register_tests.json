@@ -1,0 +1,52 @@
+[
+    {
+        "test_case": "Success - Valid Registration",
+        "fullName": "Trần Minh Quân",
+        "identifier": "quan.tran@gmail.com",
+        "password": "SecurePassword123",
+        "confirmPassword": "SecurePassword123",
+        "expected_status": 201,
+        "expected_message": "REGISTER_SUCCESS",
+        "expected_error_code": null
+    },
+    {
+        "test_case": "Error - Email Already Exists",
+        "fullName": "Nguyễn Văn A",
+        "identifier": "existinguser@gmail.com",
+        "password": "Password123!",
+        "confirmPassword": "Password123!",
+        "expected_status": 409,
+        "expected_message": "EMAIL_EXISTS",
+        "expected_error_code": "AUTH_REG_001"
+    },
+    {
+        "test_case": "Error - Invalid Password (Too Short)",
+        "fullName": "Lê Thị B",
+        "identifier": "le.b@gmail.com",
+        "password": "123",
+        "confirmPassword": "123",
+        "expected_status": 422,
+        "expected_message": "INVALID_PASSWORD",
+        "expected_error_code": "AUTH_REG_003"
+    },
+    {
+        "test_case": "Error - Passwords Do Not Match",
+        "fullName": "Phạm Văn C",
+        "identifier": "pham.c@gmail.com",
+        "password": "Password123!",
+        "confirmPassword": "DifferentPassword!",
+        "expected_status": 422,
+        "expected_message": "INVALID_PASSWORD",
+        "expected_error_code": "AUTH_REG_003"
+    },
+    {
+        "test_case": "Error - Invalid Name (Too Short)",
+        "fullName": "A",
+        "identifier": "user.a@gmail.com",
+        "password": "Password123!",
+        "confirmPassword": "Password123!",
+        "expected_status": 422,
+        "expected_message": "INVALID_NAME",
+        "expected_error_code": "AUTH_REG_004"
+    }
+]
