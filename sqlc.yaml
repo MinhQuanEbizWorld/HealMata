@@ -1,12 +1,12 @@
 version: "2"
 sql:
   - engine: "postgresql"
-    queries: "internal/auth/repositories/sql/query.sql"
-    schema: "internal/auth/repositories/sql/schema.sql"
+    queries: "internal/auth/repository/sql/query.sql"
+    schema: "internal/auth/repository/sql/schema.sql"
     gen:
       go:
-        package: "repositories"
-        out: "internal/auth/repositories"
+        package: "repository"
+        out: "internal/auth/repository"
         sql_package: "pgx/v5"
         emit_json_tags: true
         emit_db_tags: true

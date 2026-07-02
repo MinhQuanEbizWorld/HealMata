@@ -3,21 +3,14 @@ package main
 import (
 	"context"
 	"log"
-	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
-    "github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v4"
 
-	"github.com/quantran/healthcare/internal/auth/controllers"
-	"github.com/quantran/healthcare/internal/auth/repositories"
-	"github.com/quantran/healthcare/internal/auth/services"
+	"github.com/quantran/healthcare/internal/auth/handler"
+	"github.com/quantran/healthcare/internal/auth/repository"
+	"github.com/quantran/healthcare/internal/auth/service"
 )
-
-type StatusResponse struct {
-	Status    string    `json:"status"`
-	Timestamp time.Time `json:"timestamp"`
-	Message   string    `json:"message"`
-}
 
 func main() {
 
@@ -27,14 +20,15 @@ func main() {
 	dbPool, err := pgxpool.New(context.Background(), dbURL)
 	if err != nil {
 		log.Fatalf("Unable to connect to database: %v\n", err)
-	}	
+	}
 	defer dbPool.Close()
-	
-	authRepo := repositories.New(dbPool)
-	authService := services.NewAuthService(authRepo)
-	authController := controllers.NewAuthController(authService)
 
-	e.POST("/auth/register", authController.Register)
+	authRepo := repository.New(dbPool)
+	authService := service.NewAuthService(authRepo)
+	authHandler := handler.NewAuthHandler(authService)
+
+	authGroup := e.Group("/auth")
+	authHandler.RegisterRoutes(authGroup)
 
 	e.Logger.Fatal(e.Start(":8080"))
 }

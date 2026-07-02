@@ -3,7 +3,7 @@
 //   sqlc v1.31.1
 // source: query.sql
 
-package repositories
+package repository
 
 import (
 	"context"
