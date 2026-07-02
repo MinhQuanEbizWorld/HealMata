@@ -1,5 +1,10 @@
 package service
 
+import (
+	"context"
+	"github.com/quantran/healthcare/internal/auth/dto"
+)
+
 type AuthService interface {
-	// Placeholders for future auth methods
+	Register(ctx context.Context, req dto.RegisterRequestDTO) (dto.RegisterResponseDTO, error)
 }

@@ -12,7 +12,7 @@
     {
         "test_case": "Error - Email Already Exists",
         "fullName": "Nguyễn Văn A",
-        "identifier": "existinguser@gmail.com",
+        "identifier": "quan.tran@gmail.com",
         "password": "Password123!",
         "confirmPassword": "Password123!",
         "expected_status": 409,
